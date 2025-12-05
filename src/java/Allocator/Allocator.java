@@ -36,6 +36,7 @@ public class Allocator{
 		return segment_list.size()-1;
 	}
 
+
 	public int allocArray(int size) throws Exception{
 		try{
 			byte[] s_array = ByteBuffer.allocate(size).array();

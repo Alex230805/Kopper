@@ -9,6 +9,22 @@ extern "C" {
 #endif
 /*
  * Class:     src_java_Raylib_Raylib
+ * Method:    getRawFloat
+ * Signature: (F)J
+ */
+JNIEXPORT jlong JNICALL Java_src_java_Raylib_Raylib_getRawFloat
+  (JNIEnv *, jobject, jfloat);
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    SetTargetFPS
+ * Signature: (I)V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_SetTargetFPS
+  (JNIEnv *, jobject, jint);
+
+/*
+ * Class:     src_java_Raylib_Raylib
  * Method:    InitWindow
  * Signature: (IIJJ)V
  */
@@ -46,6 +62,22 @@ JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_BeginDrawing
  */
 JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_EndDrawing
   (JNIEnv *, jobject);
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    ClearBackground
+ * Signature: (JJ)V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_ClearBackground
+  (JNIEnv *, jobject, jlong, jlong);
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    DrawRectangle
+ * Signature: (IIIIJJ)V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_DrawRectangle
+  (JNIEnv *, jobject, jint, jint, jint, jint, jlong, jlong);
 
 #ifdef __cplusplus
 }

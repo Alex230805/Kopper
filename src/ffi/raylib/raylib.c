@@ -8,13 +8,18 @@ void* cast_ptr_from_232(uint32_t lowb, uint32_t highb){
 	return (void*)(store);
 }
 
+JNIEXPORT jlong JNICALL Java_src_java_Raylib_Raylib_getRawFloat(JNIEnv * jctx, jobject jobj, jfloat x){
+	return *(uint32_t*)&x;
+}
 
 JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_InitWindow(JNIEnv *jctx, jobject jobj, jint width, jint height, jlong lowb, jlong highb){
 	const char* title = (const char*)cast_ptr_from_232(lowb, highb);
-	return InitWindow((int)width, (int)height, title);
+	printf("Initializing Window, welcome to '%s', width: %d, height: %d\n", title, width, height);
+	InitWindow((int)width, (int)height, title);
 }
 
 JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_CloseWindow(JNIEnv *jctx, jobject jobj){
+	printf("Closing Window\n");
 	return CloseWindow();
 }
 
@@ -33,3 +38,16 @@ JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_EndDrawing(JNIEnv * jctx, job
 }
 
 
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_ClearBackground(JNIEnv *jctx, jobject jobj, jlong lowb, jlong highb){
+	Color* color = (Color*)cast_ptr_from_232(lowb, highb);
+	ClearBackground(*color);
+}
+
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_DrawRectangle(JNIEnv *jctx, jobject jobj, jint posX, jint posY, jint width, jint height, jlong lowb, jlong highb){
+	Color* color = (Color*)cast_ptr_from_232(lowb, highb);
+	DrawRectangle(posX, posY, width, height, *color);
+}
+
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_SetTargetFPS(JNIEnv *jctx, jobject jobj, jint fps){
+	return SetTargetFPS(fps);
+}
