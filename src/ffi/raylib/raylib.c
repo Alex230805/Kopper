@@ -8,8 +8,11 @@ void* cast_ptr_from_232(uint32_t lowb, uint32_t highb){
 	return (void*)(store);
 }
 
-JNIEXPORT jlong JNICALL Java_src_java_Raylib_Raylib_getRawFloat(JNIEnv * jctx, jobject jobj, jfloat x){
+JNIEXPORT jint JNICALL Java_src_java_Raylib_Raylib_getRawFloat(JNIEnv * jctx, jobject jobj, jfloat x){
 	return *(uint32_t*)&x;
+}
+JNIEXPORT jfloat JNICALL Java_src_java_Raylib_Raylib_readRawFloat(JNIEnv *jctx, jobject jobj, jint x){
+	return *(int*)&x;
 }
 
 JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_InitWindow(JNIEnv *jctx, jobject jobj, jint width, jint height, jlong lowb, jlong highb){

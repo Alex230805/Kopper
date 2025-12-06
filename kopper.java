@@ -52,16 +52,16 @@ public class kopper{
 			rl.InitWindow(this.width, this.height, title_ptr&0xFFFFFFFF, (title_ptr>>32)&0xFFFFFFFF);
 			rl.SetTargetFPS(60);
 			printf("creating C structure background color\n");
-			long Color_background_ptr = GameUtils.defineColor(mem, 0x20, 0x20, 0x20);
-			this.Color_background_lowb = (Color_background_ptr & 0xFFFFFFFF);
-			this.Color_background_highb = ((Color_background_ptr >> 32) & 0xFFFFFFFF);	
+			long[] Color_background_ptr = GameUtils.objToPtr(mem,GameUtils.defineColor(mem, 0x20, 0x20, 0x20));
+			this.Color_background_lowb = Color_background_ptr[0];
+			this.Color_background_highb = Color_background_ptr[1];	
 			
 			playerSize = 100;
 			playerX = (this.width/2)-playerSize/2;
 			playerY = (this.height/2)-playerSize/2;
-			long block_color = GameUtils.defineColor(mem, 0xFF, 0x00, 0x00);
-			this.player_color_lowb = block_color & 0xFFFFFFFF;
-			this.player_color_highb = (block_color >> 32) &  0xFFFFFFFF;
+			long[] block_color = GameUtils.objToPtr(mem,GameUtils.defineColor(mem, 0xFF, 0x00, 0x00));
+			this.player_color_lowb = block_color[0];
+			this.player_color_highb = block_color[1];
 			playerDir = new Vector2(1,1);
 
 		}catch(Exception ex){

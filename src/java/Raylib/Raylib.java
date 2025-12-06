@@ -2,7 +2,8 @@ package src.java.Raylib;
 
 
 public class Raylib{
-	public native long getRawFloat(float x);
+	public native int getRawFloat(float x);
+	public native float readRawFloat(int x);
 	public native void SetTargetFPS(int fps);
 	public native void InitWindow(int width, int height, long lowb_title_ptr, long highb_title_ptr);
 	public native void CloseWindow();

@@ -10,10 +10,18 @@ extern "C" {
 /*
  * Class:     src_java_Raylib_Raylib
  * Method:    getRawFloat
- * Signature: (F)J
+ * Signature: (F)I
  */
-JNIEXPORT jlong JNICALL Java_src_java_Raylib_Raylib_getRawFloat
+JNIEXPORT jint JNICALL Java_src_java_Raylib_Raylib_getRawFloat
   (JNIEnv *, jobject, jfloat);
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    readRawFloat
+ * Signature: (I)F
+ */
+JNIEXPORT jfloat JNICALL Java_src_java_Raylib_Raylib_readRawFloat
+  (JNIEnv *, jobject, jint);
 
 /*
  * Class:     src_java_Raylib_Raylib

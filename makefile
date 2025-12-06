@@ -1,11 +1,26 @@
 
+# main kopper source file path
+KP=src/java/Kopper
+# allocator and memory related source file
+AP=src/java/Allocator
+# raylib java path
+RLP=src/java/Raylib
+
+KOPPER_DEP=$(AP)/Allocator.java $(RLP)/Raylib.java $(KP)/GameUtils.java 
+KOPPER_M=$(KP)/Vector2.java $(KP)/Vector3.java $(KP)/Line.java $(KP)/CompCStruct.java
+
+
+
 all: raylib kopper
 
-kopper: src/java/Allocator/Allocator.java src/java/Raylib/Raylib.java src/java/Kopper/GameUtils.java src/java/Kopper/Vector2.java
-	javac src/java/Kopper/Vector2.java
-	javac src/java/Kopper/GameUtils.java
-	javac src/java/Raylib/Raylib.java
-	javac src/java/Allocator/Allocator.java
+kopper: $(KOPPER_DEP) $(KOPPER_M)
+	javac $(KP)/CompCStruct.java
+	javac $(KP)/Vector2.java 
+	javac $(KP)/Vector3.java 
+	javac $(KP)/Line.java 
+	javac $(AP)/Allocator.java 
+	javac $(RLP)/Raylib.java 
+	javac $(KP)/GameUtils.java
 	javac kopper.java
 
 raylib_macos: ./src/ffi/raylib/raylib.c ./src/java/Raylib/Raylib.java
