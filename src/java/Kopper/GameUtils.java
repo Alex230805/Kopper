@@ -7,7 +7,7 @@ import java.util.*;
 public interface GameUtils{
 	public static Raylib l = new Raylib();
 
-	public static int defineColor(Allocator mem, int r, int g, int b, int a) throws Exception{
+	public static int defineColor(Allocator mem, byte r, byte g, byte b, byte a) throws Exception{
 		int color = -1;
 		try{
 			color = mem.allocRaw(4);
@@ -21,14 +21,34 @@ public interface GameUtils{
 		return color;
 	}
 	
-	public static int defineColor(Allocator mem, int r, int g, int b) throws Exception{
+	public static int defineColor(Allocator mem, byte r, byte g, byte b) throws Exception{
 		int color = -1;
 		try{
-			color = defineColor(mem,r,g,b, 0xFF);
+			color = defineColor(mem,r,g,b, (byte)0xFF);
 		}catch(Exception ex){
 			throw ex;
 		}
 		return color;
+	}
+
+	public static int defineColor(Allocator mem, Color c) throws Exception{
+		int color = -1;
+		try{
+			color = defineColor(mem, c.r, c.g, c.b, c.a);
+		}catch(Exception ex){
+			throw ex;	
+		}
+		return color;
+	}
+
+	public static long[] allocColor(Allocator mem,Color c) throws Exception{
+		long[] adr = null;
+		try{
+			adr = GameUtils.objToPtr(mem,GameUtils.defineColor(mem, c));
+		}catch(Exception ex){
+			throw ex;
+		}
+		return 	adr;
 	}
 
 	public static int defineVector2(Raylib l, Allocator mem, Vector2 v) throws Exception{

@@ -8,6 +8,7 @@ RLP=src/java/Raylib
 
 KOPPER_DEP=$(AP)/Allocator.java $(RLP)/Raylib.java $(KP)/GameUtils.java 
 KOPPER_M=$(KP)/Vector2.java $(KP)/Vector3.java $(KP)/Line.java $(KP)/CompCStruct.java
+KOPPER_STYLE=$(KP)/Color.java $(KP)/ColorPalette.java
 
 
 
@@ -21,6 +22,8 @@ kopper: $(KOPPER_DEP) $(KOPPER_M)
 	javac $(AP)/Allocator.java 
 	javac $(RLP)/Raylib.java 
 	javac $(KP)/GameUtils.java
+	javac $(KP)/Color.java
+	javac $(KP)/ColorPalette.java
 	javac kopper.java
 
 raylib_macos: ./src/ffi/raylib/raylib.c ./src/java/Raylib/Raylib.java
