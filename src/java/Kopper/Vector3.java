@@ -31,6 +31,12 @@ public class Vector3 extends CompCStruct{
 		this.z = 0;
 	}
 
+	public Vector3(Vector3 v){
+		this.x = v.x;
+		this.y = v.y;
+		this.z = v.z;
+	}
+
 	public void scale(int x){
 		this.x += x;
 		this.y += x;

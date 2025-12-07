@@ -87,6 +87,70 @@ JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_ClearBackground
 JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_DrawRectangle
   (JNIEnv *, jobject, jint, jint, jint, jint, jlong, jlong);
 
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    DrawText
+ * Signature: (JJIIIJJ)V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_DrawText
+  (JNIEnv *, jobject, jlong, jlong, jint, jint, jint, jlong, jlong);
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    BeginMode3D
+ * Signature: (JJ)V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_BeginMode3D
+  (JNIEnv *, jobject, jlong, jlong);
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    EndMode3D
+ * Signature: ()V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_EndMode3D
+  (JNIEnv *, jobject);
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    DrawCube
+ * Signature: (JJFFFJJ)V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_DrawCube
+  (JNIEnv *, jobject, jlong, jlong, jfloat, jfloat, jfloat, jlong, jlong);
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    DrawCubeWires
+ * Signature: (JJFFFJJ)V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_DrawCubeWires
+  (JNIEnv *, jobject, jlong, jlong, jfloat, jfloat, jfloat, jlong, jlong);
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    DrawFPS
+ * Signature: (II)V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_DrawFPS
+  (JNIEnv *, jobject, jint, jint);
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    UpdateCamera
+ * Signature: (JJI)V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_UpdateCamera
+  (JNIEnv *, jobject, jlong, jlong, jint);
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    DisableCursor
+ * Signature: ()V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_DisableCursor
+  (JNIEnv *, jobject);
+
 #ifdef __cplusplus
 }
 #endif

@@ -1,6 +1,7 @@
 #include <src_java_Raylib_Raylib.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdint.h>
 #include "raylib.h"
 
 void* cast_ptr_from_232(uint32_t lowb, uint32_t highb){
@@ -53,4 +54,44 @@ JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_DrawRectangle(JNIEnv *jctx, j
 
 JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_SetTargetFPS(JNIEnv *jctx, jobject jobj, jint fps){
 	return SetTargetFPS(fps);
+}
+
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_DrawText(JNIEnv *jctx, jobject jobj, jlong text_lb, jlong text_hb, jint x, jint y, jint size, jlong color_lb, jlong color_hb){
+	Color* color = (Color*)cast_ptr_from_232(color_lb, color_hb);
+	char* text = (char*)cast_ptr_from_232(text_lb, text_hb);
+	DrawText(text, x, y, size, *color);
+}
+
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_BeginMode3D(JNIEnv *jctx, jobject jobj, jlong camera_lb, jlong camera_hb){
+	Camera* cam = (Camera*)cast_ptr_from_232(camera_lb, camera_hb);
+	BeginMode3D(*cam);
+}
+
+
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_EndMode3D(JNIEnv * jctx, jobject jobj){
+	EndMode3D();
+}
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_DrawCube(JNIEnv * jctx, jobject jobj, jlong pos_lb, jlong pos_hb, jfloat width, jfloat height, jfloat length, jlong color_lb, jlong color_hb){
+	
+	Vector3* pos = (Vector3*)cast_ptr_from_232(pos_lb, pos_hb);
+	Color* color = (Color*)cast_ptr_from_232(color_lb, color_hb);
+	DrawCube(*pos, width, height, length, *color);
+}
+
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_DrawCubeWires(JNIEnv * jctx, jobject jobj, jlong pos_lb, jlong pos_hb, jfloat width, jfloat height, jfloat length, jlong color_lb, jlong color_hb){
+	Vector3* pos = (Vector3*)cast_ptr_from_232(pos_lb, pos_hb);
+	Color* color = (Color*)cast_ptr_from_232(color_lb, color_hb);
+	DrawCubeWires(*pos, width, height, length, *color);
+}
+
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_DrawFPS(JNIEnv *jctx, jobject jobj, jint x, jint y){
+	DrawFPS(x,y);
+}
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_UpdateCamera(JNIEnv *jctx, jobject jobj, jlong cam_lb, jlong cam_hb, jint mode){
+	Camera3D* cam = (Camera3D*)cast_ptr_from_232(cam_lb, cam_hb);
+	UpdateCamera(cam, mode);
+}
+
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_DisableCursor(JNIEnv *jctx, jobject jobj){
+	DisableCursor();
 }
