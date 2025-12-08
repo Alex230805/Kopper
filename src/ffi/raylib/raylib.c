@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <stdint.h>
 #include "raylib.h"
+#include <string.h>
 
 void* cast_ptr_from_232(uint32_t lowb, uint32_t highb){
 	unsigned long long store =  (uint64_t)highb<<32 | lowb;
@@ -94,4 +95,23 @@ JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_UpdateCamera(JNIEnv *jctx, jo
 
 JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_DisableCursor(JNIEnv *jctx, jobject jobj){
 	DisableCursor();
+}
+
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_GenMeshCube(JNIEnv *jctx, jobject jobj, jlong mesh_lb, jlong mesh_hb, jfloat width, jfloat height, jfloat length){
+	
+	Mesh mesh = GenMeshCube(width, height, length);
+	Mesh* dest_mesh = (Mesh*)cast_ptr_from_232(mesh_lb, mesh_hb);
+	memcpy(dest_mesh, &mesh, sizeof(Mesh));
+}
+
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_LoadModelFromMesh(JNIEnv *jctx, jobject jobj, jlong model_lb, jlong model_hb, jlong mesh_lb, jlong mesh_hb){
+	Model* m = (Model*)cast_ptr_from_232(model_lb, model_hb);
+	Mesh* mesh = (Mesh*)cast_ptr_from_232(mesh_lb, mesh_hb);
+	Model local_model = LoadModelFromMesh(*mesh);
+	memcpy(m, &local_model, sizeof(Model));
+  }
+
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_UnloadModel(JNIEnv *jctx, jobject jobj, jlong model_lb, jlong model_hb){
+	Model* m = (Model*)cast_ptr_from_232(model_lb, model_hb);
+	UnloadModel(*m);
 }

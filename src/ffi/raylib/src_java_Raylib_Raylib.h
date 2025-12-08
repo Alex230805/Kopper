@@ -151,6 +151,30 @@ JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_UpdateCamera
 JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_DisableCursor
   (JNIEnv *, jobject);
 
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    GenMeshCube
+ * Signature: (JJFFF)V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_GenMeshCube
+  (JNIEnv *, jobject, jlong, jlong, jfloat, jfloat, jfloat);
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    LoadModelFromMesh
+ * Signature: (JJJJ)V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_LoadModelFromMesh
+  (JNIEnv *, jobject, jlong, jlong, jlong, jlong);
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    UnloadModel
+ * Signature: (JJ)V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_UnloadModel
+  (JNIEnv *, jobject, jlong, jlong);
+
 #ifdef __cplusplus
 }
 #endif

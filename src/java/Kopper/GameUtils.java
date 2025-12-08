@@ -194,6 +194,137 @@ public interface GameUtils{
 		return va;
 	}
 
+	
+	public static int defineMesh(Allocator mem, Mesh m) throws Exception{
+		int mp = 0;
+		try{
+			mp = mem.allocRaw(m.getByteSize());
+			List<byte[]> pointer_ref = new ArrayList();
+			
+			byte[] m_vertexCount = intToByteArray(m.vertexCount);		
+			byte[] m_triangleCount = intToByteArray(m.triangleCount);
+
+			pointer_ref.add(longToByteArray(m.vertices));    
+			pointer_ref.add(longToByteArray(m.texcoords));   
+			pointer_ref.add(longToByteArray(m.texcoords2));  
+			pointer_ref.add(longToByteArray(m.normals));     
+			pointer_ref.add(longToByteArray(m.tangents));	 
+			pointer_ref.add(longToByteArray(m.colors));		 
+			pointer_ref.add(longToByteArray(m.indices));	 
+			pointer_ref.add(longToByteArray(m.animVertices));
+			pointer_ref.add(longToByteArray(m.animNormals)); 
+			pointer_ref.add(longToByteArray(m.boneIds));	 
+			pointer_ref.add(longToByteArray(m.boneWeights)); 
+			pointer_ref.add(longToByteArray(m.boneMatrices));
+
+			byte[] m_boneCount = intToByteArray(m.boneCount);
+			byte[] m_vaoId = intToByteArray(m.vaoId);
+
+			byte[] m_vboId = longToByteArray(m.vboId);
+
+			int tracker = 0;
+			for(int i=0;i<m_vertexCount.length;i++){
+				mem.write(mp, tracker+i, m_vertexCount[i]);
+			}
+			tracker += m_vertexCount.length;
+			for(int i=0;i<m_triangleCount.length;i++){
+				mem.write(mp, tracker+i, m_triangleCount[i]);
+			}
+			tracker += m_triangleCount.length;
+			for(int i=0;i<pointer_ref.size();i++){
+				byte[] local_buf = pointer_ref.get(i);
+				for(int j=0;j<local_buf.length;j++){
+					mem.write(mp, tracker+j, local_buf[j]);
+				}
+				tracker += local_buf.length;
+			}
+			for(int i=0;i<m_boneCount.length;i++){
+				mem.write(mp, tracker+i, m_boneCount[i]);
+			}
+			tracker += m_boneCount.length;
+			for(int i=0;i<m_vaoId.length;i++){
+				mem.write(mp, tracker+i, m_vaoId[i]);
+			}
+			tracker += m_vaoId.length;
+			for(int i=0;i<m_vboId.length;i++){
+				mem.write(mp, tracker+i, m_vboId[i]);
+			}
+
+			m.pos = mp;
+		}catch(Exception ex){
+			throw ex;	
+		}
+		return mp;	
+	}
+
+
+	public static void allocMesh(Allocator mem, Mesh m) throws Exception{
+		try{
+			long adr = mem.getSegmentAdr(defineMesh(mem, m));
+			m.struct_adr = new long[]{adr&0xFFFFFFFF, (adr>>32)&0xFFFFFFFF};
+		}catch(Exception ex){
+			throw ex;
+		}
+	}
+
+	public static void overrideMesh(Allocator mem, Mesh m) throws Exception{
+		try{
+			int mp = m.pos; 
+			List<byte[]> pointer_ref = new ArrayList();
+			
+			byte[] m_vertexCount = intToByteArray(m.vertexCount);		
+			byte[] m_triangleCount = intToByteArray(m.triangleCount);
+
+			pointer_ref.add(longToByteArray(m.vertices));    
+			pointer_ref.add(longToByteArray(m.texcoords));   
+			pointer_ref.add(longToByteArray(m.texcoords2));  
+			pointer_ref.add(longToByteArray(m.normals));     
+			pointer_ref.add(longToByteArray(m.tangents));	 
+			pointer_ref.add(longToByteArray(m.colors));		 
+			pointer_ref.add(longToByteArray(m.indices));	 
+			pointer_ref.add(longToByteArray(m.animVertices));
+			pointer_ref.add(longToByteArray(m.animNormals)); 
+			pointer_ref.add(longToByteArray(m.boneIds));	 
+			pointer_ref.add(longToByteArray(m.boneWeights)); 
+			pointer_ref.add(longToByteArray(m.boneMatrices));
+
+			byte[] m_boneCount = intToByteArray(m.boneCount);
+			byte[] m_vaoId = intToByteArray(m.vaoId);
+
+			byte[] m_vboId = longToByteArray(m.vboId);
+
+			int tracker = 0;
+			for(int i=0;i<m_vertexCount.length;i++){
+				mem.write(mp, tracker+i, m_vertexCount[i]);
+			}
+			tracker += m_vertexCount.length;
+			for(int i=0;i<m_triangleCount.length;i++){
+				mem.write(mp, tracker+i, m_triangleCount[i]);
+			}
+			tracker += m_triangleCount.length;
+			for(int i=0;i<pointer_ref.size();i++){
+				byte[] local_buf = pointer_ref.get(i);
+				for(int j=0;j<local_buf.length;j++){
+					mem.write(mp, tracker+j, local_buf[j]);
+				}
+				tracker += local_buf.length;
+			}
+			for(int i=0;i<m_boneCount.length;i++){
+				mem.write(mp, tracker+i, m_boneCount[i]);
+			}
+			tracker += m_boneCount.length;
+			for(int i=0;i<m_vaoId.length;i++){
+				mem.write(mp, tracker+i, m_vaoId[i]);
+			}
+			tracker += m_vaoId.length;
+			for(int i=0;i<m_vboId.length;i++){
+				mem.write(mp, tracker+i, m_vboId[i]);
+			}
+		}catch(Exception ex){
+			throw ex;	
+		}
+	}
+
 	public static Vector2 readVector2(Allocator mem, int va) throws Exception{
 		Vector2 v = new Vector2();
 		int x = 0;
@@ -248,6 +379,22 @@ public interface GameUtils{
 	public static int byteArrayToInt(byte[] ax){
 		int x = 0;
 		for(int i=0;i<4;i++){
+			x = x | ((ax[i] << (i*8) & 0xFF));
+		}
+		return x;
+	}
+	
+	public static byte[] longToByteArray(long x){
+		byte[] ax = new byte[8];
+		for(int i=0;i<8;i++){
+			ax[i] = (byte)(x>>(i*8) & 0xFF);
+		}
+		return ax;
+	}
+
+	public static long byteArrayToLong(byte[] ax){
+		long x = 0;
+		for(int i=0;i<8;i++){
 			x = x | ((ax[i] << (i*8) & 0xFF));
 		}
 		return x;

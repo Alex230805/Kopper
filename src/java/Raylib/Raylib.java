@@ -21,6 +21,15 @@ public class Raylib{
 	public native void DrawFPS(int posX, int posY);
 	public native void UpdateCamera(long cam_lb, long cam_hb, int mode);
 	public native void DisableCursor();
+
+	// mesh
+	public native void GenMeshCube(long mesh_lb, long mesh_hb, float width, float height, float length);
+
+
+	// model
+	public native void LoadModelFromMesh(long model_lb, long model_hb, long mesh_lb, long mesh_hb);
+	public native void UnloadModel(long model_lb, long model_hb);
+
 	static {
 		try{
 			System.load("/usr/local/lib/libraymw.so");

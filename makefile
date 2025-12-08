@@ -11,7 +11,7 @@ EXP=src/java/Exceptions
 KRP=src/java/Renderer
 
 KOPPER_DEP=$(AP)/Allocator.java $(RLP)/Raylib.java $(KP)/GameUtils.java $(KP)/Counter.java
-KOPPER_M=$(KP)/Vector2.java $(KP)/Vector3.java $(KP)/Line.java $(KP)/CompCStruct.java $(KP)/Camera3D.java $(KP)/CameraMode.java
+KOPPER_M=$(KP)/Vector2.java $(KP)/Vector3.java $(KP)/Line.java $(KP)/CompCStruct.java $(KP)/Camera3D.java $(KP)/CameraMode.java $(KP)/Mesh.java $(KP)/Model.java
 KOPPER_STYLE=$(KP)/Color.java $(KP)/ColorPalette.java
 KOPPER_ERROR=$(EXP)/NoGraphicException.java $(EXP)/Vector3AllocationException.java $(EXP)/Vector2AllocationException.java $(EXP)/ColorStructAllocationException.java $(EXP)/Vector3ReadException.java $(EXP)/Vector2ReadException.java $(EXP)/GenericMemorySegmentException.java
 KOPPER_RENDER=$(KRP)/Renderer.java 
@@ -47,6 +47,8 @@ kopper_math: $(KOPPER_M)
 	javac $(KP)/Line.java 
 	javac $(KP)/Camera3D.java
 	javac $(KP)/CameraMode.java
+	javac $(KP)/Mesh.java
+	javac $(KP)/Model.java
 
 
 kopper_render: $(KOPPER_RENDER)
