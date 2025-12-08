@@ -1,4 +1,4 @@
-package src.java.Kopper;
+package src.java.Kopper.Math;
 
 import src.java.Kopper.*;
 import java.lang.Math;

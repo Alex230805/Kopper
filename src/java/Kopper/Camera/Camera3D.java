@@ -1,6 +1,7 @@
-package src.java.Kopper;
+package src.java.Kopper.Camera;
 
 import src.java.Kopper.*;
+import src.java.Kopper.Math.*;
 
 public class Camera3D extends CompCStruct{
 	public Vector3 position = null;

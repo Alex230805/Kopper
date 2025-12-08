@@ -1,4 +1,4 @@
-package src.java.Kopper;
+package src.java.Kopper.Model;
 
 import src.java.Kopper.*;
 

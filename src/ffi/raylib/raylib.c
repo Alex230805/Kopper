@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <stdint.h>
 #include "raylib.h"
+#include "raymath.h"
 #include <string.h>
 
 void* cast_ptr_from_232(uint32_t lowb, uint32_t highb){
@@ -115,3 +116,116 @@ JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_UnloadModel(JNIEnv *jctx, job
 	Model* m = (Model*)cast_ptr_from_232(model_lb, model_hb);
 	UnloadModel(*m);
 }
+
+JNIEXPORT jfloat JNICALL Java_src_java_Raylib_Raylib_MatrixDeterminant(JNIEnv *jctx, jobject jobj, jlong matrix_lb, jlong matrix_hb){
+	Matrix* m = (Matrix*)cast_ptr_from_232(matrix_lb, matrix_hb);
+	return MatrixDeterminant(*m);
+}
+
+JNIEXPORT jfloat JNICALL Java_src_java_Raylib_Raylib_MatrixTrace(JNIEnv *jctx, jobject jobj, jlong matrix_lb, jlong matrix_hb){
+	Matrix* m = (Matrix*)cast_ptr_from_232(matrix_lb, matrix_hb);
+	return MatrixTrace(*m);
+}
+
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_MatrixTranspose(JNIEnv *jctx, jobject jobj, jlong md_lb, jlong md_hb, jlong ms_lb, jlong ms_hb){
+	Matrix* ms = (Matrix*)cast_ptr_from_232(ms_lb, ms_hb);
+	Matrix* md = (Matrix*)cast_ptr_from_232(md_lb, md_hb);
+
+	Matrix matrix = MatrixTranspose(*ms);
+	memcpy(md, &matrix, sizeof(Matrix));
+}
+
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_MatrixInvert(JNIEnv *jctx, jobject jobj,  jlong md_lb, jlong md_hb, jlong ms_lb, jlong ms_hb){
+	Matrix* ms = (Matrix*)cast_ptr_from_232(ms_lb, ms_hb);
+	Matrix* md = (Matrix*)cast_ptr_from_232(md_lb, md_hb);
+
+	Matrix matrix = MatrixInvert(*ms);
+	memcpy(md, &matrix, sizeof(Matrix));
+}
+
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_MatrixIdentity(JNIEnv *jctx, jobject jobj, jlong md_lb, jlong md_hb){
+	Matrix* md = (Matrix*)cast_ptr_from_232(md_lb, md_hb);
+	Matrix matrix = MatrixIdentity();
+	memcpy(md, &matrix, sizeof(Matrix));
+}
+
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_MatrixAdd(JNIEnv *jctx, jobject jobj, jlong md_lb, jlong md_hb, jlong ml_lb, jlong ml_hb, jlong mr_lb, jlong mr_hb){
+	Matrix* md = (Matrix*)cast_ptr_from_232(md_lb, md_hb);
+	Matrix* ml = (Matrix*)cast_ptr_from_232(ml_lb, ml_hb);
+	Matrix* mr = (Matrix*)cast_ptr_from_232(mr_lb, mr_hb);
+	Matrix matrix = MatrixAdd(*ml, *mr);
+	memcpy(md, &matrix, sizeof(Matrix));
+}
+
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_MatrixSubtract(JNIEnv *jctx, jobject jobj, jlong md_lb, jlong md_hb, jlong ml_lb, jlong ml_hb, jlong mr_lb, jlong mr_hb){
+	Matrix* md = (Matrix*)cast_ptr_from_232(md_lb, md_hb);
+	Matrix* ml = (Matrix*)cast_ptr_from_232(ml_lb, ml_hb);
+	Matrix* mr = (Matrix*)cast_ptr_from_232(mr_lb, mr_hb);
+	Matrix matrix = MatrixSubtract(*ml, *mr);
+	memcpy(md, &matrix, sizeof(Matrix));
+}
+
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_MatrixMultiply(JNIEnv *jctx, jobject jobj, jlong md_lb, jlong md_hb, jlong ml_lb, jlong ml_hb, jlong mr_lb, jlong mr_hb){
+	Matrix* md = (Matrix*)cast_ptr_from_232(md_lb, md_hb);
+	Matrix* ml = (Matrix*)cast_ptr_from_232(ml_lb, ml_hb);
+	Matrix* mr = (Matrix*)cast_ptr_from_232(mr_lb, mr_hb);
+	Matrix matrix = MatrixMultiply(*ml, *mr);
+	memcpy(md, &matrix, sizeof(Matrix));
+}
+
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_MatrixTranslate(JNIEnv *jctx, jobject jobj, jlong md_lb, jlong md_hb, jfloat x, jfloat y, jfloat z){
+	Matrix* md = (Matrix*)cast_ptr_from_232(md_lb, md_hb);
+	Matrix matrix = MatrixTranslate(x,y,z);
+	memcpy(md, &matrix, sizeof(Matrix));
+}
+
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_MatrixRotate(JNIEnv *jctx, jobject jobj, jlong md_lb, jlong md_hb, jlong axis_lb, jlong axis_hb, jfloat angle){
+	Matrix* md = (Matrix*)cast_ptr_from_232(md_lb, md_hb);
+	Vector3* axis = (Vector3*)cast_ptr_from_232(axis_lb, axis_hb);
+	Matrix matrix = MatrixRotate(*axis,angle);
+	memcpy(md, &matrix, sizeof(Matrix));
+}
+
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_MatrixRotateX(JNIEnv *jctx, jobject jobj, jlong md_lb, jlong md_hb, jfloat angle){
+	Matrix* md = (Matrix*)cast_ptr_from_232(md_lb, md_hb);
+	Matrix matrix = MatrixRotateX(angle);
+	memcpy(md, &matrix, sizeof(Matrix));
+}
+
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_MatrixRotateY(JNIEnv *jctx, jobject jobj, jlong md_lb, jlong md_hb, jfloat angle){
+	Matrix* md = (Matrix*)cast_ptr_from_232(md_lb, md_hb);
+	Matrix matrix = MatrixRotateY(angle);
+	memcpy(md, &matrix, sizeof(Matrix));
+}
+
+
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_MatrixRotateZ(JNIEnv *jctx, jobject jobj, jlong md_lb, jlong md_hb, jfloat angle){
+	Matrix* md = (Matrix*)cast_ptr_from_232(md_lb, md_hb);
+	Matrix matrix = MatrixRotateZ(angle);
+	memcpy(md, &matrix, sizeof(Matrix));
+}
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    MatrixRotateXYZ
+ * Signature: (JJJJ)V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_MatrixRotateXYZ(JNIEnv *jctx, jobject jobj, jlong md_lb, jlong md_hb, jlong axis_lb, jlong axis_hb){
+	Matrix* md = (Matrix*)cast_ptr_from_232(md_lb, md_hb);
+	Vector3* axis = (Vector3*)cast_ptr_from_232(axis_lb, axis_hb);
+	Matrix matrix = MatrixRotateXYZ(*axis);
+	memcpy(md, &matrix, sizeof(Matrix));
+}
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    MatrixRotateZYX
+ * Signature: (JJJJ)V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_MatrixRotateZYX(JNIEnv *jctx, jobject jobj, jlong md_lb, jlong md_hb, jlong axis_lb, jlong axis_hb){
+	Matrix* md = (Matrix*)cast_ptr_from_232(md_lb, md_hb);
+	Vector3* axis = (Vector3*)cast_ptr_from_232(axis_lb, axis_hb);
+	Matrix matrix = MatrixRotateZYX(*axis);
+	memcpy(md, &matrix, sizeof(Matrix));
+}
+
+

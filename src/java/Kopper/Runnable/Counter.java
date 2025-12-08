@@ -1,6 +1,6 @@
 
 
-package src.java.Kopper;
+package src.java.Kopper.Runnable;
 
 public class Counter implements Runnable{
 	public int i = 0;

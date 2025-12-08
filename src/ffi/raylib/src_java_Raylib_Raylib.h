@@ -175,6 +175,126 @@ JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_LoadModelFromMesh
 JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_UnloadModel
   (JNIEnv *, jobject, jlong, jlong);
 
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    MatrixDeterminant
+ * Signature: (JJ)F
+ */
+JNIEXPORT jfloat JNICALL Java_src_java_Raylib_Raylib_MatrixDeterminant
+  (JNIEnv *, jobject, jlong, jlong);
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    MatrixTrace
+ * Signature: (JJ)F
+ */
+JNIEXPORT jfloat JNICALL Java_src_java_Raylib_Raylib_MatrixTrace
+  (JNIEnv *, jobject, jlong, jlong);
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    MatrixTranspose
+ * Signature: (JJJJ)V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_MatrixTranspose
+  (JNIEnv *, jobject, jlong, jlong, jlong, jlong);
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    MatrixInvert
+ * Signature: (JJJJ)V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_MatrixInvert
+  (JNIEnv *, jobject, jlong, jlong, jlong, jlong);
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    MatrixIdentity
+ * Signature: (JJ)V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_MatrixIdentity
+  (JNIEnv *, jobject, jlong, jlong);
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    MatrixAdd
+ * Signature: (JJJJJJ)V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_MatrixAdd
+  (JNIEnv *, jobject, jlong, jlong, jlong, jlong, jlong, jlong);
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    MatrixSubtract
+ * Signature: (JJJJJJ)V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_MatrixSubtract
+  (JNIEnv *, jobject, jlong, jlong, jlong, jlong, jlong, jlong);
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    MatrixMultiply
+ * Signature: (JJJJJJ)V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_MatrixMultiply
+  (JNIEnv *, jobject, jlong, jlong, jlong, jlong, jlong, jlong);
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    MatrixTranslate
+ * Signature: (JJFFF)V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_MatrixTranslate
+  (JNIEnv *, jobject, jlong, jlong, jfloat, jfloat, jfloat);
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    MatrixRotate
+ * Signature: (JJJJF)V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_MatrixRotate
+  (JNIEnv *, jobject, jlong, jlong, jlong, jlong, jfloat);
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    MatrixRotateX
+ * Signature: (JJF)V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_MatrixRotateX
+  (JNIEnv *, jobject, jlong, jlong, jfloat);
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    MatrixRotateY
+ * Signature: (JJF)V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_MatrixRotateY
+  (JNIEnv *, jobject, jlong, jlong, jfloat);
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    MatrixRotateZ
+ * Signature: (JJF)V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_MatrixRotateZ
+  (JNIEnv *, jobject, jlong, jlong, jfloat);
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    MatrixRotateXYZ
+ * Signature: (JJJJ)V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_MatrixRotateXYZ
+  (JNIEnv *, jobject, jlong, jlong, jlong, jlong);
+
+/*
+ * Class:     src_java_Raylib_Raylib
+ * Method:    MatrixRotateZYX
+ * Signature: (JJJJ)V
+ */
+JNIEXPORT void JNICALL Java_src_java_Raylib_Raylib_MatrixRotateZYX
+  (JNIEnv *, jobject, jlong, jlong, jlong, jlong);
+
 #ifdef __cplusplus
 }
 #endif

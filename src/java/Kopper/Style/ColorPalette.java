@@ -1,5 +1,9 @@
-package src.java.Kopper;
+package src.java.Kopper.Style;
 
+
+import src.java.Allocator.*;
+import java.util.*;
+import src.java.Kopper.*;
 
 public interface ColorPalette{
 	public static int[] LIGHTGRAY	   =  { 200, 200, 200, 255 };
@@ -28,4 +32,43 @@ public interface ColorPalette{
 	public static int[] BLANK		   =  { 0, 0, 0, 0 };
 	public static int[] MAGENTA	       =  { 255, 0, 255, 255 };
 	public static int[] RAYWHITE	   =  { 245, 245, 245, 255 };
+
+
+	public List<Color> color_list = new ArrayList();
+
+	public static void allocDefaultColors(Allocator mem) throws Exception{
+		try{
+			color_list.add(new Color(LIGHTGRAY));
+			color_list.add(new Color(GRAY));	 
+			color_list.add(new Color(DARKGRAY)); 
+			color_list.add(new Color(YELLOW));	 
+			color_list.add(new Color(GOLD));	 
+			color_list.add(new Color(ORANGE));	 
+			color_list.add(new Color(PINK));	 
+			color_list.add(new Color(RED));		 
+			color_list.add(new Color(MAROON));	 
+			color_list.add(new Color(GREEN));	 
+			color_list.add(new Color(LIME));	 
+			color_list.add(new Color(DARKGREEN));
+			color_list.add(new Color(SKYBLUE));	 
+			color_list.add(new Color(BLUE));	 
+			color_list.add(new Color(DARKBLUE));
+			color_list.add(new Color(PURPLE));	 
+			color_list.add(new Color(VIOLET));	 
+			color_list.add(new Color(DARKPURPLE));
+			color_list.add(new Color(BEIGE));	 
+			color_list.add(new Color(BROWN));	 
+			color_list.add(new Color(DARKBROWN));
+			color_list.add(new Color(WHITE));	 
+			color_list.add(new Color(BLACK));	 
+			color_list.add(new Color(MAGENTA));	 
+			color_list.add(new Color(RAYWHITE)); 
+			
+			for(int i=0;i<color_list.size();i++){
+				GameUtils.allocColor(mem,color_list.get(i));
+			}
+		}catch(Exception ex){
+			throw ex;	
+		}
+	}
 }

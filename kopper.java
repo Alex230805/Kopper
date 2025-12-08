@@ -5,6 +5,13 @@ import java.util.concurrent.*;
 import java.util.*;
 import java.io.*;
 import src.java.Kopper.*;
+import src.java.Kopper.Math.*;
+import src.java.Kopper.Style.*;
+import src.java.Kopper.Camera.*;
+import src.java.Kopper.Model.*;
+import src.java.Kopper.Runnable.*;
+import src.java.Kopper.Entity.*;
+
 
 public class kopper implements ColorPalette{
 	public static Raylib rl = new Raylib();
@@ -16,7 +23,6 @@ public class kopper implements ColorPalette{
 
 	public Camera3D cam = null;
 
-	public List<Color> clist = new ArrayList();
 	public static ScheduledThreadPoolExecutor threadPool = null;
 	
 	public Vector3 cube_pos = null;
@@ -29,8 +35,10 @@ public class kopper implements ColorPalette{
 	public Color cube_cage_1 = null;
 	public Color cube_border_1 = null;
 
-	public Counter counter_0 = null;
-	public Counter counter_1 = null;
+	public int entity_def_size = 1;
+	public int entity_number = 10;
+	public int entity_lines = 10;
+	public List<List<Cube>> entity = new ArrayList();
 
 	public kopper(int width, int height, String title){
 		this.width = width;
@@ -41,10 +49,17 @@ public class kopper implements ColorPalette{
 	public static void main(String args[]){
 		try{
 			kopper gl = new kopper(800, 600, "Kopper");
-			threadPool =  new ScheduledThreadPoolExecutor(2);
 			gl.start();
-			threadPool.scheduleAtFixedRate(gl.counter_0,0,500,TimeUnit.MILLISECONDS);
-			threadPool.scheduleAtFixedRate(gl.counter_1,0,500,TimeUnit.MILLISECONDS);
+			threadPool =  new ScheduledThreadPoolExecutor(gl.entity_number*gl.entity_lines);
+			for(int i=0;i<gl.entity_number;i++){
+			}
+			for(int i=0;i<gl.entity_lines;i++){
+				List<Cube> local_list = gl.entity.get(i);
+				for(int j=0;j<gl.entity_number;j++){
+					threadPool.scheduleAtFixedRate(local_list.get(j).getTask(),0,500,TimeUnit.MILLISECONDS);
+				}
+			}
+
 			while(gl.active()){	
 				gl.run();
 			}
@@ -68,60 +83,39 @@ public class kopper implements ColorPalette{
 			rl.DisableCursor();
 			cam = new Camera3D(new float[]{0f,0.0f,10.0f}, new float[]{0f,0f,0f}, new float[]{0f, 1f, 0f}, 30, 0);
 			allocCamera3D(cam);
-
-			clist.add(new Color(LIGHTGRAY));
-			clist.add(new Color(GRAY));	 
-			clist.add(new Color(DARKGRAY)); 
-			clist.add(new Color(YELLOW));	 
-			clist.add(new Color(GOLD));	 
-			clist.add(new Color(ORANGE));	 
-			clist.add(new Color(PINK));	 
-			clist.add(new Color(RED));		 
-			clist.add(new Color(MAROON));	 
-			clist.add(new Color(GREEN));	 
-			clist.add(new Color(LIME));	 
-			clist.add(new Color(DARKGREEN));
-			clist.add(new Color(SKYBLUE));	 
-			clist.add(new Color(BLUE));	 
-			clist.add(new Color(DARKBLUE));
-			clist.add(new Color(PURPLE));	 
-			clist.add(new Color(VIOLET));	 
-			clist.add(new Color(DARKPURPLE));
-			clist.add(new Color(BEIGE));	 
-			clist.add(new Color(BROWN));	 
-			clist.add(new Color(DARKBROWN));
-			clist.add(new Color(WHITE));	 
-			clist.add(new Color(BLACK));	 
-			clist.add(new Color(MAGENTA));	 
-			clist.add(new Color(RAYWHITE)); 
-
-			for(int i=0;i<clist.size();i++){
-				allocColor(clist.get(i));
+			ColorPalette.allocDefaultColors(mem);
+		
+			for(int i=0;i<entity_lines;i++){
+				entity.add(new ArrayList<Cube>());
 			}
-			counter_0 = new Counter(0, clist.size());
-			counter_1 = new Counter(3, clist.size());
 
-			cube_pos = new Vector3(0f,0f,0f);
-			allocVector3(cube_pos);
-			cube_color = clist.get(counter_0.i);
-			allocColor(cube_color);
-			cube_cage = new Color(WHITE);
-			allocColor(cube_cage);
-			cube_border = new Color(RED);
-			allocColor(cube_border);
-			
-			cube_pos_1 = new Vector3((float)cube_pos.x - 1.7f,(float)cube_pos.y,(float)cube_pos.z);
-			allocVector3(cube_pos_1);
-			cube_color_1 = clist.get(counter_1.i);
-			cube_cage_1 = new Color(WHITE);
-			allocColor(cube_cage_1);
-			cube_border_1 = new Color(RED);
-			allocColor(cube_border_1);
+			int xoffset = 0;
+			int zoffset = 0;
+			for(int i=0;i<entity_lines;i++){
+				List<Cube> local_list = entity.get(i);
+				for(int j=0;j<entity_number;j++){
+					local_list.add(new Cube(xoffset, entity_def_size*-1,zoffset,entity_def_size, new Color(WHITE), new Color(WHITE)));
+					xoffset += entity_def_size;
+				}
+				xoffset = 0;
+				zoffset += entity_def_size;
+			}
 
+			for(int i=0;i<entity_lines;i++){
+				List<Cube> local_list = entity.get(i);
+				for(int j=0;j<entity_number;j++){
+					local_list.get(j).init(mem);
+				}
+			}
+
+			for(int i=0;i<entity_lines;i++){
+				List<Cube> local_list = entity.get(i);
+				for(int j=0;j<entity_number;j++){
+					local_list.get(j).initCounter(j+(int)(i/2), color_list.size());
+				}
+			}
 
 			rl.SetTargetFPS(60);
-			
-
 		}catch(Exception ex){
 			throw ex;	
 		}
@@ -133,25 +127,35 @@ public class kopper implements ColorPalette{
 
 	public void run() throws Exception{
 		try{
+			
+			for(int i=0;i<entity_lines;i++){
+				List<Cube> local_list = entity.get(i);
+				for(int j=0;j<entity_number;j++){
+					Cube c = local_list.get(j);
+					c.color = color_list.get(c.counter.i);
+				}
+			}
+			
 			rl.UpdateCamera(cam.struct_adr[0], cam.struct_adr[1], (int)CameraMode.CAMERA_FREE);
 			rl.BeginDrawing();
 			rl.ClearBackground(this.background_color.struct_adr[0], this.background_color.struct_adr[1]);
 
-			cube_color = clist.get(counter_0.i);
-			cube_color_1 = clist.get(counter_1.i);
 			rl.BeginMode3D(cam.struct_adr[0], cam.struct_adr[1]);
-			rl.DrawCube(cube_pos.struct_adr[0], cube_pos.struct_adr[1], 1, 1, 1, cube_color.struct_adr[0], cube_color.struct_adr[1]);
-			rl.DrawCubeWires(cube_pos.struct_adr[0], cube_pos.struct_adr[1], 1.1f, 1.1f, 1.1f, cube_cage.struct_adr[0], cube_cage.struct_adr[1]);
-			rl.DrawCubeWires(cube_pos.struct_adr[0], cube_pos.struct_adr[1], 1.7f, 1.7f, 1.7f, cube_border.struct_adr[0], cube_border.struct_adr[1]);
 			
-			rl.DrawCube(cube_pos_1.struct_adr[0], cube_pos_1.struct_adr[1], 1, 1, 1, cube_color_1.struct_adr[0], cube_color_1.struct_adr[1]);
-			rl.DrawCubeWires(cube_pos_1.struct_adr[0], cube_pos_1.struct_adr[1], 1.1f, 1.1f, 1.1f, cube_cage_1.struct_adr[0], cube_cage_1.struct_adr[1]);
-			rl.DrawCubeWires(cube_pos_1.struct_adr[0], cube_pos_1.struct_adr[1], 1.7f, 1.7f, 1.7f, cube_border_1.struct_adr[0], cube_border_1.struct_adr[1]);
+			for(int i=0;i<entity_lines;i++){
+				List<Cube> local_list = entity.get(i);
+				for(int j=0;j<entity_number;j++){
+					local_list.get(j).draw(rl);	
+				}
+			}
 			
 			rl.EndMode3D();
 
-			plotPlainText("Hello Kopper", new int[]{10,10,30}, WHITE);
+			// UI informations 
+			plotPlainText("Kopper: Alpha 1", new int[]{10,10,20}, WHITE);
 			rl.DrawFPS(10,50);
+
+
 			rl.EndDrawing();
 		}catch(Exception ex){
 			throw ex;

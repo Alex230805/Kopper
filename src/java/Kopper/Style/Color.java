@@ -1,4 +1,4 @@
-package src.java.Kopper;
+package src.java.Kopper.Style;
 import src.java.Kopper.CompCStruct;
 
 public class Color extends CompCStruct{
@@ -25,6 +25,13 @@ public class Color extends CompCStruct{
 		this.g = (byte)color[1];
 		this.b = (byte)color[2];
 		this.a = (byte)color[3];
+	}
+
+	public Color(Color c){
+		this.r = c.r;
+		this.g = c.g;
+		this.b = c.b;
+		this.a = c.a;
 	}
 
 	@Override

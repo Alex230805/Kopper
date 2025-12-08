@@ -1,6 +1,6 @@
-package src.java.Kopper;
+package src.java.Kopper.Math;
 
-import src.java.Kopper.Vector2;
+import src.java.Kopper.Math.Vector2;
 import src.java.Kopper.CompCStruct;
 
 public class Vector3 extends CompCStruct{

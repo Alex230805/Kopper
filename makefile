@@ -1,58 +1,48 @@
 
-# main kopper source file path
-KP=src/java/Kopper
-# allocator and memory related source file
-AP=src/java/Allocator
-# raylib java path
-RLP=src/java/Raylib
-# exception and error path
-EXP=src/java/Exceptions
-# renderer path
-KRP=src/java/Renderer
 
-KOPPER_DEP=$(AP)/Allocator.java $(RLP)/Raylib.java $(KP)/GameUtils.java $(KP)/Counter.java
-KOPPER_M=$(KP)/Vector2.java $(KP)/Vector3.java $(KP)/Line.java $(KP)/CompCStruct.java $(KP)/Camera3D.java $(KP)/CameraMode.java $(KP)/Mesh.java $(KP)/Model.java
-KOPPER_STYLE=$(KP)/Color.java $(KP)/ColorPalette.java
-KOPPER_ERROR=$(EXP)/NoGraphicException.java $(EXP)/Vector3AllocationException.java $(EXP)/Vector2AllocationException.java $(EXP)/ColorStructAllocationException.java $(EXP)/Vector3ReadException.java $(EXP)/Vector2ReadException.java $(EXP)/GenericMemorySegmentException.java
-KOPPER_RENDER=$(KRP)/Renderer.java 
+MODEL_PATH:=src/java/Kopper/Model
+STYLE_PATH:=src/java/Kopper/Style
+MATH_PATH:=src/java/Kopper/Math
+CAMERA_PATH:=src/java/Kopper/Camera
+RUNNABLE_PATH:=src/java/Kopper/Runnable
+ENTITY_PATH:=src/java/Kopper/Entity
 
 linux: raylib kopper
 
 macos: raylib_macos kopper
 
-kopper: $(KOPPER_DEP) kopper_exceptions kopper_style kopper_math kopper_render
-	javac $(AP)/Allocator.java 
-	javac $(RLP)/Raylib.java 
-	javac $(KP)/GameUtils.java
-	javac $(KP)/Counter.java
+camera: $(CAMERA_PATH)/Camera3D.java $(CAMERA_PATH)/CameraMode.java
+	javac $(CAMERA_PATH)/Camera3D.java
+	javac $(CAMERA_PATH)/CameraMode.java
+
+
+model: $(MODEL_PATH)/Mesh.java $(MODEL_PATH)/Model.java 
+	javac $(MODEL_PATH)/Mesh.java 
+	javac $(MODEL_PATH)/Model.java 
+
+style: $(STYLE_PATH)/Color.java $(STYLE_PATH)/ColorPalette.java 
+	javac $(STYLE_PATH)/Color.java 
+	javac $(STYLE_PATH)/ColorPalette.java 
+
+math: $(MATH_PATH)/Line.java $(MATH_PATH)/Matrix.java $(MATH_PATH)/Vector2.java $(MATH_PATH)/Vector3.java 
+	javac  $(MATH_PATH)/Line.java 
+	javac $(MATH_PATH)/Matrix.java 
+	javac $(MATH_PATH)/Vector2.java 
+	javac $(MATH_PATH)/Vector3.java 
+
+runnable: $(RUNNABLE_PATH)/Counter.java
+	javac $(RUNNABLE_PATH)/Counter.java
+
+entity: $(ENTITY_PATH)/Cube.java
+	javac $(ENTITY_PATH)/Cube.java
+
+kopper: camera model style math runnable entity
+	javac src/java/Kopper/CompCStruct.java
+	javac src/java/Kopper/GameUtils.java
 	javac kopper.java
 
-kopper_exceptions: $(KOPPER_ERROR)
-	javac $(EXP)/NoGraphicException.java
-	javac $(EXP)/Vector3AllocationException.java 
-	javac $(EXP)/Vector2AllocationException.java 
-	javac $(EXP)/ColorStructAllocationException.java
-	javac $(EXP)/Vector3ReadException.java 
-	javac $(EXP)/Vector2ReadException.java
-	javac $(EXP)/GenericMemorySegmentException.java
-
-kopper_style: $(KOPPER_STYLE)
-	javac $(KP)/Color.java
-	javac $(KP)/ColorPalette.java
-
-kopper_math: $(KOPPER_M)
-	javac $(KP)/CompCStruct.java
-	javac $(KP)/Vector2.java 
-	javac $(KP)/Vector3.java 
-	javac $(KP)/Line.java 
-	javac $(KP)/Camera3D.java
-	javac $(KP)/CameraMode.java
-	javac $(KP)/Mesh.java
-	javac $(KP)/Model.java
 
 
-kopper_render: $(KOPPER_RENDER)
-	javac $(KRP)/Renderer.java
 
 raylib_macos: ./src/ffi/raylib/raylib.c ./src/java/Raylib/Raylib.java
 	javac -h ./src/ffi/raylib/	./src/java/Raylib/Raylib.java
@@ -69,3 +59,14 @@ run_macos:
 
 run_linux:
 	java -Xcheck:jni -XX:+ShowMessageBoxOnError -XX:+UseSignalChaining -XX:+ShowCodeDetailsInExceptionMessages kopper 
+
+
+clean:
+	rm $(MODEL_PATH)/*.class
+	rm $(STYLE_PATH)/*.class
+	rm $(MATH_PATH)/*.class
+	rm $(CAMERA_PATH)/*.class
+	rm $(RUNNABLE_PATH)/*.class
+	rm $(ENTITY_PATH)/*.class
+	rm src/java/Kopper/*.class
+	rm *.class

@@ -30,6 +30,26 @@ public class Raylib{
 	public native void LoadModelFromMesh(long model_lb, long model_hb, long mesh_lb, long mesh_hb);
 	public native void UnloadModel(long model_lb, long model_hb);
 
+	// matrix
+	public native float MatrixDeterminant(long matrix_lb, long matrix_hb);
+	public native float MatrixTrace(long matrix_lb, long matrix_hb);
+	public native void MatrixTranspose(long md_lb, long md_hb, long ms_lb, long ms_hb);
+	public native void MatrixInvert(long md_lb, long md_hb, long ms_lb, long ms_hb);
+	public native void MatrixIdentity(long md_lb, long md_hb);
+	
+	public native void MatrixAdd(long md_lb, long md_hb, long ml_lb, long ml_hb, long mr_lb, long mr_hb);
+	public native void MatrixSubtract(long md_lb, long md_hb, long ml_lb, long ml_hb, long mr_lb, long mr_hb);
+	public native void MatrixMultiply(long md_lb, long md_hb, long ml_lb, long ml_hb, long mr_lb, long mr_hb);
+	
+	public native void MatrixTranslate(long md_lb, long md_hb,float x, float y, float z);
+
+	public native void MatrixRotate(long md_lb, long md_hb,long axis_lb, long axis_hb, float angle);
+	public native void MatrixRotateX(long md_lb, long md_hb,float angle);
+	public native void MatrixRotateY(long md_lb, long md_hb,float angle);
+	public native void MatrixRotateZ(long md_lb, long md_hb,float angle);
+	public native void MatrixRotateXYZ(long md_lb, long md_hb,long axis_lb, long axis_hb);
+	public native void MatrixRotateZYX(long md_lb, long md_hb,long axis_lb, long axis_hb);
+
 	static {
 		try{
 			System.load("/usr/local/lib/libraymw.so");
